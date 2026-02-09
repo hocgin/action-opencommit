@@ -57,7 +57,7 @@ export class OpenAiEngine implements AiEngine {
         throw new Error(GenerateCommitMessageErrorEnum.tooMuchTokens);
 
       const completion = await this.client.chat.completions.create(params);
-      outro("api completion", completion)
+      outro(`api completion = ${completion}`)
 
       const message = completion.choices[0].message;
       let content = message?.content;

@@ -19,6 +19,7 @@ import {
 import { mergeDiffs } from './utils/mergeDiffs';
 import { tokenCount } from './utils/tokenCount';
 import { outro } from '@clack/prompts';
+import {info, warning, getInput} from "@actions/core";
 
 const config = getConfig();
 const MAX_TOKENS_INPUT = config.OCO_TOKENS_MAX_INPUT;
@@ -191,7 +192,7 @@ export const generateCommitMessageByDiff = async (
 
     const engine = getEngine();
     const commitMessage = await engine.generateCommitMessage(messages);
-    outro(`commitMessage = ${commitMessage}`)
+    info(`commitMessage = ${commitMessage}`)
 
     if (!commitMessage)
       throw new Error(GenerateCommitMessageErrorEnum.emptyMessage);

@@ -6,6 +6,7 @@ import { removeContentTags } from '../utils/removeContentTags';
 import { tokenCount } from '../utils/tokenCount';
 import { AiEngine, AiEngineConfig } from './Engine';
 import { outro } from '@clack/prompts';
+import {info, warning, getInput} from "@actions/core";
 
 export interface OpenAiConfig extends AiEngineConfig {}
 
@@ -57,7 +58,7 @@ export class OpenAiEngine implements AiEngine {
         throw new Error(GenerateCommitMessageErrorEnum.tooMuchTokens);
 
       const completion = await this.client.chat.completions.create(params);
-      outro(`api completion = ${completion}`)
+      info(`api completion = ${completion}`)
 
       const message = completion.choices[0].message;
       let content = message?.content;

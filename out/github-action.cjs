@@ -105858,7 +105858,8 @@ var OpenAiEngine = class {
         if (REQUEST_TOKENS > this.config.maxTokensInput - this.config.maxTokensOutput)
           throw new Error("TOO_MUCH_TOKENS" /* tooMuchTokens */);
         const completion = await this.client.chat.completions.create(params);
-        (0, import_core32.info)(`api completion = ${completion}`);
+        (0, import_core32.info)(`api params = ${JSON.stringify(params)}`);
+        (0, import_core32.info)(`api completion = ${JSON.stringify(completion)}`);
         const message = completion.choices[0].message;
         let content = message?.content;
         return removeContentTags(content, "think");
